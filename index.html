@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Schedule Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .toggle-visibility {
+      margin-top: -8px;
+      margin-bottom: 12px;
+      font-size: 0.9em;
+      color: #C04040;
+      cursor: pointer;
+      text-align: right;
+      width: 100%;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Logo Intro -->
+  <div class="logo-intro" id="logoIntro">
+    <img src="pathways-logo.png" alt="Pathways Logo" />
+  </div>
+
+  <!-- Header Content -->
+  <header id="headerContent">
+    <div class="logo-holder">
+      <img src="pathways-logo.png" alt="Pathways Logo" class="logo" />
+    </div>
+    <h1>Individual Work Schedule Portal</h1>
+    <p class="subtitle">Access your schedule or log in to the manager dashboard</p>
+    <p class="tagline">Your schedule. Our support. Always on time.</p>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section class="card">
+      <h2>Individual Access</h2>
+      <form id="accessForm">
+        <input type="password" id="accessCode" placeholder="Enter Access Code" required />
+        <div class="toggle-visibility" onclick="toggleVisibility('accessCode')">👁 Show Access Code</div>
+        <button type="submit">Go to My Schedule</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Manager Single Access</h2>
+      <form id="managerForm">
+        <input type="text" id="managerUsername" placeholder="Username" required />
+        <input type="password" id="managerPassword" placeholder="Password" required />
+        <div class="toggle-visibility" onclick="toggleVisibility('managerPassword')">👁 Show Password</div>
+        <button type="submit">Login as Manager</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© Pathways Regional Employment Support Services. All rights reserved.</p>
+  </footer>
+
+  <!-- Animation & Form Logic -->
+  <script>
+    // Prevent browser from restoring scroll position
+    history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+
+    window.addEventListener('load', () => {
+      const logoIntro = document.getElementById('logoIntro');
+      const header = document.getElementById('headerContent');
+      const main = document.querySelector('main');
+
+      setTimeout(() => {
+        logoIntro.classList.add('shrink');
+        header.classList.add('visible');
+        main.classList.add('visible');
+
+        setTimeout(() => {
+          logoIntro.style.display = 'none';
+        }, 1000);
+      }, 1000);
+    });
+
+    // Toggle password visibility
+    function toggleVisibility(id) {
+      const input = document.getElementById(id);
+      const toggle = input.nextElementSibling;
+      if (input.type === "password") {
+        input.type = "text";
+        toggle.textContent = "🙈 Hide";
+      } else {
+        input.type = "password";
+        toggle.textContent = id === "accessCode" ? "👁 Show Access Code" : "👁 Show Password";
+      }
+    }
+
+    // Individual access
+    document.getElementById('accessForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const code = document.getElementById('accessCode').value.trim();
+      if (code) {
+        window.location.href = `user.html?code=${encodeURIComponent(code)}`;
+      } else {
+        alert("Please enter your access code.");
+      }
+    });
+
+    // Manager login
+    document.getElementById('managerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const username = document.getElementById('managerUsername').value.trim();
+      const password = document.getElementById('managerPassword').value.trim();
+      if (username === "manager" && password === "pathways123") {
+        window.location.href = "manager.html";
+      } else {
+        alert("Invalid manager credentials.");
+      }
+    });
+  </script>
+</body>
+</html>
+

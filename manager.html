@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manager Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="visible">
+    <div class="logo-holder">
+      <img src="pathways-logo.png" alt="Pathways Logo" class="logo" />
+    </div>
+    <h1>Manager Dashboard</h1>
+    <p class="subtitle">Add users, generate access codes, and manage your team</p>
+    <p class="tagline">Your schedule. Our support. Always on time.</p>
+    <div class="nav-links">
+      <a href="index.html" class="home-button">🏠 Return to Home</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="visible">
+    <section class="card">
+      <h2>Add New User</h2>
+      <form id="addUserForm">
+        <input type="text" placeholder="Full Name" required />
+        <input type="text" placeholder="Access Code" required />
+        <button type="submit">➕ Add User</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Search Registered Users</h2>
+      <input type="text" id="searchInput" placeholder="Search by name or code" />
+    </section>
+
+    <section class="card">
+      <h2>Registered Users</h2>
+      <ul id="userList"></ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© Pathways Regional Employment Support Services. All rights reserved.</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const form = document.getElementById('addUserForm');
+    const list = document.getElementById('userList');
+    const searchInput = document.getElementById('searchInput');
+    let users = [];
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = form.querySelectorAll('input')[0].value.trim();
+      const code = form.querySelectorAll('input')[1].value.trim();
+      if (name && code) {
+        users.push({ name, code });
+        displayUsers(users);
+        form.reset();
+      }
+    });
+
+    searchInput.addEventListener('input', function () {
+      const query = searchInput.value.toLowerCase();
+      const filtered = users.filter(user =>
+        user.name.toLowerCase().includes(query) ||
+        user.code.toLowerCase().includes(query)
+      );
+      displayUsers(filtered);
+    });
+
+    function displayUsers(userArray) {
+      list.innerHTML = '';
+      userArray.forEach(user => {
+        const item = document.createElement('li');
+        item.innerHTML = `<strong>${user.name}</strong> <span class="code-tag">Code: ${user.code}</span>`;
+        list.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>

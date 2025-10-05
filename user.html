@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Schedule</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="pathways-logo.png" alt="Pathways Logo" class="logo" />
+    </div>
+    <h1>Your Schedule</h1>
+    <p>Submit your work schedule below</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Submit Schedule</h2>
+      <form id="scheduleForm">
+        <input type="date" required />
+        <input type="time" required />
+        <input type="text" placeholder="Location or Notes" />
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>My Schedule</h2>
+      <ul id="scheduleList"></ul>
+    </section>
+  </main>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const code = urlParams.get('code');
+    const form = document.getElementById('scheduleForm');
+    const list = document.getElementById('scheduleList');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const date = form.querySelectorAll('input')[0].value;
+      const time = form.querySelectorAll('input')[1].value;
+      const notes = form.querySelectorAll('input')[2].value;
+
+      const item = document.createElement('li');
+      item.textContent = `${date} at ${time} — ${notes} (Code: ${code})`;
+      list.appendChild(item);
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
